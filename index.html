@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#070809" />
+<title>ستاد القاهرة الدولي — اختيار المقعد · تذكرتي (مفهوم)</title>
+<link rel="stylesheet" href="./fonts/plex-local.css" />
+<link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+<div id="stage">
+  <canvas id="scene"></canvas>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<div id="ui">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">T</span>
+      <span class="brand-text">
+        <span class="brand-name">تذكرتي</span>
+        <span class="brand-tag">مفهوم تطوير · نموذج</span>
+      </span>
+    </div>
+
+    <div class="venue">
+      <span class="venue-kicker">الملعب</span>
+      <h1 class="venue-name">ستاد القاهرة الدولي</h1>
+    </div>
+
+    <div class="topbar-end">
+      <span class="pill" id="statusPill">جاهز</span>
+    </div>
+  </header>
+
+  <aside class="match-card" aria-label="بيانات المباراة">
+    <div class="match-kicker">الدوري المصري الممتاز</div>
+    <div class="match-teams">
+      <span>الأهلي</span>
+      <span class="vs">×</span>
+      <span>الزمالك</span>
+    </div>
+    <dl class="match-meta">
+      <div><dt>الموعد</dt><dd>السبت ٢٠ ديسمبر · ٨:٠٠ م</dd></div>
+      <div><dt>البوابة</dt><dd>٤ · المقصورة</dd></div>
+      <div><dt>الأسعار</dt><dd>120 – 900 ج.م</dd></div>
+    </dl>
+    <p class="match-note">بيانات توضيحية لنموذج غير رسمي</p>
+  </aside>
+
+  <section class="legend" aria-label="مفتاح خريطة التذاكر">
+    <details class="zone-key">
+      <summary>أقسام المدرجات</summary>
+      <div class="key-panel">
+        <span class="lg category"><i class="dot cat-vip"></i><span>المقصورة الرئيسية / المقصورة الأمامية<small>٩٠٠ ج.م</small></span></span>
+        <span class="lg category"><i class="dot cat-first"></i><span>الأولى شمال / أولى يمين<small>٣٥٠ ج.م</small></span></span>
+        <span class="lg category"><i class="dot cat-second"></i><span>الثانية / الثانية موحدة<small>٢٠٠ ج.م</small></span></span>
+        <span class="lg category"><i class="dot cat-third"></i><span>الثالثة شمال / الثالثة يمين<small>١٢٠ ج.م</small></span></span>
+        <p>في النظرة العامة: المقصورة تحت، والثانية فوق.</p>
+      </div>
+    </details>
+    <button id="seatView" class="seat-view" type="button" aria-pressed="true">ألوان التذاكر</button>
+    <span class="lg"><i class="dot dot-taken"></i>محجوز</span>
+    <span class="lg"><i class="dot dot-sel"></i>مختار</span>
+  </section>
+
+  <nav class="controls" aria-label="الكاميرا">
+    <button class="ctl is-on" data-view="overview">نظرة عامة</button>
+    <button class="ctl" data-view="orbit">جولة تلقائية</button>
+    <button class="ctl" data-view="stand">من المقعد</button>
+  </nav>
+
+  <section class="cart" id="cart" aria-label="سلة التذاكر">
+    <button class="cart-grip" id="cartGrip" aria-label="طي السلة"><span></span></button>
+    <div class="cart-head">
+      <h2>تذاكرك</h2>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <p class="cart-empty">اختار مقعدك من المدرج، تقدر تختار أكتر من مقعد.</p>
+    </div>
+    <div class="cart-foot">
+      <div class="total">
+        <span>الإجمالي</span>
+        <span class="total-amount"><b id="cartTotal">0</b><em>ج.م</em></span>
+      </div>
+      <button class="cta" id="checkout" disabled>متابعة الحجز</button>
+    </div>
+  </section>
+
+  <div class="hover-card" id="hoverCard" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <footer class="footnote">
+    <span>تصميم مقترح من مشجع · غير تابع لشركة تذكرتي</span>
+  </footer>
+
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
