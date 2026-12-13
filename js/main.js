@@ -227,6 +227,17 @@ function renderCart() {
   cartTotal.textContent = fmt(total);
   checkoutBtn.disabled = selected.length === 0;
 
+  /* hand the booking to the app shell; the stadium stays the owner of seats */
+  window.dispatchEvent(new CustomEvent('stadium:selection', {
+    detail: {
+      total,
+      seats: selected.map(s => ({
+        id: s.i, stand: s.stand, block: s.block, row: s.row, num: s.num,
+        price: s.price, cat: s.cat, tier: s.tier,
+      })),
+    },
+  }));
+
   if (!selected.length) {
     cartBody.innerHTML = '<p class="cart-empty">اختار مقعدك من المدرج، تقدر تختار أكتر من مقعد.</p>';
     return;
@@ -472,13 +483,24 @@ if (window.innerWidth <= 760) cartEl.classList.add('is-collapsed');
 
 const clock = new THREE.Clock();
 
+/* The shell parks the stadium while another page is open. */
+let active = true;
+
 function tick() {
+  requestAnimationFrame(tick);
+  if (!active) return;
   const dt = Math.min(clock.getDelta(), 0.2);
 
   applyCamera(dt);
   renderer.render(scene, camera);
-  requestAnimationFrame(tick);
 }
+
+window.addEventListener('stadium:active', (e) => {
+  active = !!e.detail;
+  if (!active) return;
+  clock.getDelta();
+  resize();
+});
 
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
@@ -495,7 +517,9 @@ function resize() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 }
 
-window.addEventListener('keydown', (e) => { if (e.key === 'Escape') overview(); });
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('is-booking')) overview();
+});
 window.addEventListener('resize', resize);
 resize();
 renderCart();
